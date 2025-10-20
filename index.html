@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Mockup</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f6f6f6;
+            color: #000;
+        }
+
+        .telegram-container {
+            max-width: 450px; 
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+         
+        .telegram-container h1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            padding: 20px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 18L20 18" stroke="#000" stroke-width="2" stroke-linecap="round"/><path d="M4 12L20 12" stroke="#000" stroke-width="2" stroke-linecap="round"/><path d="M4 6L20 6" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>') center no-repeat;
+            background-size: contain;
+        }
+        .header-title {
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="#000"/></svg>') center no-repeat;
+            background-size: contain;
+        }
+
+        /* Stories/История Section */
+        .stories-bar {
+            display: flex;
+            padding: 10px;
+            overflow-x: auto;
+            gap: 10px;
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        .stories-bar::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+        .story-item {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 70px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .story-avatar-wrapper {
+            position: relative;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #1e88e5, #2196f3, #55aaff); 
+            padding: 2px;
+            margin-bottom: 5px;
+        }
+        .story-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: #ccc; 
+            border: 2px solid #fff;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+        }
+        .story-avatar.my-story { background-color: #55aaff; background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 6V18M18 12L6 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'); }
+        .story-avatar.avatar-sh { background-color: #5aa; }
+        .story-avatar.avatar-tu { background-color: #55f; }
+        .story-avatar.avatar-do { background-color: #aa5; }
+        .story-avatar.avatar-te { background-color: #fa5; }
+        
+        .new-story-plus {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 2px solid #fff;
+            line-height: 1;
+        }
+
+       
+        .chat-list {
+            padding: 0;
+            list-style: none;
+        }
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+        .chat-item:hover {
+            background-color: #f9f9f9;
+        }
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .chat-info {
+            flex-grow: 1;
+            min-width: 0; 
+        }
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+        .chat-name {
+            flex-direction: column;
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex-grow: 1;
+        }
+        .chat-time {
+            font-size: 12px;
+            color: #999;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+        .chat-last-message {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-preview {
+            font-size: 14px;
+            color: #555;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex-grow: 1;
+        }
+        .unread-count {
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 10px;
+            padding: 1px 7px;
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+        
+        
+        .avatar-arc { background-color: #6a1b9a; }
+        .avatar-aaa { background-image: url('data:image/jpeg;base64,...'); background-size: cover; } /* Заглушка для картинки */
+        .avatar-izb { background-color: #3f51b5; font-size: 24px; }
+        .avatar-mov { background-color: #e53935; }
+        .avatar-dec { background-color: #1e88e5; }
+        .avatar-kiya { background-color: #8bc34a; }
+        .avatar-rm { background-color: #2196f3; }
+        .avatar-sup { background-color: #f44336; }
+        .avatar-doc { background-color: #795548; }
+        
+        .icon-check {
+            width: 14px;
+            height: 14px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12.6111L8.91054 17.5217L19.4636 6.96866" stroke="#4CAF50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center no-repeat;
+            background-size: contain;
+            margin-right: 5px;
+        }
+        
+        .pin-icon {
+            width: 16px;
+            height: 16px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C10.6 2 9.27 2.37 8.13 3.03C6.98 3.69 6.04 4.58 5.3 5.7L2 14L8 16L10 22L12 18L14 22L16 16L22 14L18.7 5.7C17.96 4.58 17.02 3.69 15.87 3.03C14.73 2.37 13.4 2 12 2ZM12 4C13.25 4 14.45 4.3 15.5 4.88C16.55 5.46 17.38 6.25 18 7.2L16 13L13 14L12 18L11 14L8 13L6 7.2C6.62 6.25 7.45 5.46 8.5 4.88C9.55 4.3 10.75 4 12 4Z" fill="#999"/></svg>') center no-repeat;
+            background-size: contain;
+            flex-shrink: 0;
+            margin-right: 5px;
+        }
+
+        .verified-icon {
+            width: 14px;
+            height: 14px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12ZM16.03 9L11 14.03L8.97 12L7.56 13.41L11 16.85L17.44 10.41L16.03 9Z" fill="#3f51b5"/></svg>') center no-repeat;
+            background-size: contain;
+            margin-left: 5px;
+            flex-shrink: 0;
+        }
+
+        .chat-name-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .edit-icon {
+             width: 24px;
+            height: 24px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12.998V19.002C19 19.554 18.552 20.002 18 20.002H6C5.448 20.002 5 19.554 5 19.002V5.002C5 4.45 5.448 4.002 6 4.002H12.002" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.885 3.015L15 6.908L17.092 8.998L21 5.105L18.885 3.015ZM3 17.002H11V21.002H3V17.002Z" fill="#999"/></svg>') center no-repeat;
+            background-size: contain;
+        }
+
+        
+        .float-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: #55aaff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .float-button-icon {
+            width: 28px;
+            height: 28px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 4V20L21 12L3 4Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>') center no-repeat;
+            background-size: contain;
+        }
+        
+        .chat-info.no-pin .chat-header {
+            margin-bottom: 5px; 
+        }
+        
+       
+        .nav-bar {
+            height: 48px;
+            background-color: #fff;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .nav-bar-item {
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="telegram-container">
+    <h1>Telegram</h1>
+    <div class="header">
+        <div class="header-left">
+            <div class="menu-icon"></div>
+            <div class="header-title">4 истории</div>
+        </div>
+        <div class="header-right">
+            <div class="search-icon"></div>
+        </div>
+    </div>
+    
+    <div class="stories-bar">
+        <div class="story-item">
+            <div class="story-avatar-wrapper" style="background: none; padding: 0;">
+                <div class="story-avatar my-story"></div>
+                <div class="new-story-plus">+</div>
+            </div>
+            <span>Моя история</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar-wrapper">
+                <div class="story-avatar avatar-sh" style="background-image: url('https://placehold.co/52x52/5aa/white/webp?text=ШЕ');"></div>
+            </div>
+            <span>Шерхан</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar-wrapper">
+                <div class="story-avatar avatar-tu" style="background-image: url('https://placehold.co/52x52/55f/white/webp?text=ТУ');"></div>
+            </div>
+            <span>Тумар</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar-wrapper">
+                <div class="story-avatar avatar-do" style="background-image: url('https://placehold.co/52x52/aa5/white/webp?text=ДО');"></div>
+            </div>
+            <span>Донер</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar-wrapper">
+                <div class="story-avatar avatar-te" style="background-image: url('https://placehold.co/52x52/fa5/white/webp?text=Т');"></div>
+            </div>
+            <span>Техноте...</span>
+        </div>
+        <div class="story-item">
+            <div class="story-avatar-wrapper">
+                <div class="story-avatar" style="background-color: #9c27b0;"></div>
+            </div>
+            <span>Ещё</span>
+        </div>
+    </div>
+
+    <ul class="chat-list">
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-arc">
+                <div style="font-size: 20px; color: white;">&#x1F4BE;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Архив</span>
+                    </div>
+                    <span class="chat-time">9:18</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Техномотель, НОКАУТ🥊, F4, Давай еще...</div>
+                    <div class="unread-count">6</div>
+                </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-aaa" style="background-image: url('https://placehold.co/50x50/333/white/webp?text=A'); border-radius: 20%;">
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">AAASSS </span>
+                        <div class="icon-check"></div>
+                    </div>
+                    <span class="chat-time">ВС</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Видеосообщение</div>
+                    <div class="icon-check"></div> </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-izb">
+                <div style="font-size: 20px; color: white;">&#x1F516;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="pin-icon"></div>
+                    <div class="chat-name-group">
+                        <span class="chat-name">Избранное</span>
+                    </div>
+                    <span class="chat-time">02 окт.</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Резюме.pdf</div>
+                </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-mov">M</div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Movies in English | Фильмы на анг...</span>
+                        <div class="verified-icon"></div>
+                    </div>
+                    <span class="chat-time">9:16 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">🎬 Land of Bad (2024) Genr...</div>
+                    <div class="unread-count" style="background-color: #55aaff;">122</div>
+                </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-dec">
+                <div style="font-size: 20px; color: white;">&#x1F4B8;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Decentrathon Chat</span>
+                        <div style="font-size: 14px; margin-left: 5px;">💸</div>
+                    </div>
+                    <span class="chat-time">9:15 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Зак рассвет: Или</div>
+                    <div class="unread-count" style="background-color: #55aaff;">120</div>
+                </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-kiya">
+                <div style="font-size: 20px; color: white;">&#x1F3AC;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">КИЯЛИ SHORTS</span>
+                    </div>
+                    <span class="chat-time">9:06 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Мұндай сәтте ДНК қажет емес</div>
+                    <div class="unread-count" style="background-color: #55aaff;">10</div>
+                </div>
+            </div>
+        </li>
+        
+         <li class="chat-item">
+            <div class="chat-avatar avatar-rm">
+                <div style="font-size: 20px; color: white;">&#x26BD;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Real Madrid | Реал Мадрид</span>
+                        <div style="font-size: 14px; margin-left: 5px;">👑</div>
+                    </div>
+                    <span class="chat-time">9:00 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">🔝 Топ-5 лучших игроков «Мадри...</div>
+                    <div class="unread-count" style="background-color: #55aaff;">5</div>
+                </div>
+            </div>
+        </li>
+        
+        <li class="chat-item">
+            <div class="chat-avatar avatar-sup">
+                <div style="font-size: 20px; color: white;">&#x26BD;</div>
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Супер Футбол ~ Лига Чемпион...</span>
+                        <div style="font-size: 14px; margin-left: 5px;">🔥</div>
+                    </div>
+                    <span class="chat-time">8:27 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">Дэвид Бекхэм высказался о любви Л...</div>
+                </div>
+            </div>
+        </li>
+        
+         <li class="chat-item">
+            <div class="chat-avatar avatar-doc" style="background-image: url('https://placehold.co/50x50/795548/white/webp?text=Dr'); background-size: cover; background-position: center; border-radius: 40%;">
+            </div>
+            <div class="chat-info">
+                <div class="chat-header">
+                    <div class="chat-name-group">
+                        <span class="chat-name">Доктор Стоун все серии</span>
+                    </div>
+                    <span class="chat-time">8:03 PM</span>
+                </div>
+                <div class="chat-last-message">
+                    <div class="chat-preview">осталось 1 места....</div>
+                    <div class="unread-count" style="background-color: #55aaff;">2</div>
+                </div>
+            </div>
+        </li>
+        
+    </ul>
+    
+    <div class="float-button">
+        <div class="float-button-icon"></div>
+    </div>
+    
+    <div class="nav-bar">
+        </div>
+
+</div>
+</body>
+</html>
